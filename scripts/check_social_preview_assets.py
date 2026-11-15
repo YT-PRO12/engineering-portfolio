@@ -19,7 +19,7 @@ def main():
         assert asset.is_file(), f"Missing social image for {slug}: {asset.name}"
         assert asset.stat().st_size > 24, f"Truncated social image for {slug}"
         header = asset.read_bytes()[:24]
-        assert header[:8] == b"\\x89PNG\\r\\n\\x1a\\n", (
+        assert header[:8] == b"\x89PNG\r\n\x1a\n", (
             f"Unexpected social image encoding for {slug}"
         )
         assert header[12:16] == b"IHDR", f"Missing PNG header for {slug}"
