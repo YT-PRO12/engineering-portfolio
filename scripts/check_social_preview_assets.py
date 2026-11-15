@@ -1,6 +1,7 @@
 """Validate local social-preview assets without accessing live hosting."""
 from pathlib import Path
 import re
+import struct
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = ("aegised", "evalforge", "grid-flex", "edupredict")
@@ -16,7 +17,16 @@ def main():
         assert match, f"Missing local Open Graph preview: {slug}"
         asset = ROOT / "public" / match.group(1).lstrip("/")
         assert asset.is_file(), f"Missing social image for {slug}: {asset.name}"
-        assert asset.stat().st_size > 0, f"Empty social image for {slug}"
+        assert asset.stat().st_size > 24, f"Truncated social image for {slug}"
+        header = asset.read_bytes()[:24]
+        assert header[:8] == b"\\x89PNG\\r\\n\\x1a\\n", (
+            f"Unexpected social image encoding for {slug}"
+        )
+        assert header[12:16] == b"IHDR", f"Missing PNG header for {slug}"
+        width, height = struct.unpack(">II", header[16:24])
+        assert 0 < width <= 16384 and 0 < height <= 16384, (
+            f"Invalid social image dimensions for {slug}"
+        )
     print(f"PASS: all {len(PROJECTS)} case-study preview assets exist")
 
 
