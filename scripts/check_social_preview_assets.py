@@ -27,6 +27,9 @@ def main():
         assert 0 < width <= 16384 and 0 < height <= 16384, (
             f"Invalid social image dimensions for {slug}"
         )
+        assert width * height <= 50_000_000, f"Social image is too large for {slug}"
+        ratio = width / height
+        assert 1.2 <= ratio <= 3.0, f"Social image aspect ratio is unsuitable for {slug}: {ratio:.3f}"
     print(f"PASS: all {len(PROJECTS)} case-study preview assets exist")
 
 
