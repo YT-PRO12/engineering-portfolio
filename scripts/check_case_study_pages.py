@@ -36,7 +36,7 @@ def main():
         assert 'href="/assets/favicon.svg"' in content, f"Missing favicon: {slug}"
         assert '/resume/Yatharth_Goyal_Resume.pdf' in content, f"Missing noscript resume: {slug}"
     app_source = (ROOT / "src" / "App.tsx").read_text(encoding="utf-8")
-    assert re.search(r"<main\\b(?=[^>]*\\bid=\\"main\\")[^>]*>", app_source), (
+    assert '<main id="main"' in app_source, (
         "The React application must provide the #main target used by each case-study skip link"
     )
     print(f"PASS: {len(PROJECTS)} case-study HTML entries have metadata and skip links")
