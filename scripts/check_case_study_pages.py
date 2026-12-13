@@ -20,7 +20,8 @@ def main():
         assert social and social.group(1).strip(), (
             f"Missing social description: {slug}"
         )
-        assert "<title>" in content, f"Missing page title: {slug}"
+        titles = re.findall(r"<title>(.*?)</title>", content, re.S)
+        assert len(titles) == 1 and titles[0].strip(), f"Missing or ambiguous page title: {slug}"
         description = re.search(
             r'<meta\s+name="description"\s+content="([^"]+)"', content, re.S
         )
@@ -34,6 +35,10 @@ def main():
         assert 'name="twitter:card"' in content, f"Missing social card metadata: {slug}"
         assert 'href="/assets/favicon.svg"' in content, f"Missing favicon: {slug}"
         assert '/resume/Yatharth_Goyal_Resume.pdf' in content, f"Missing noscript resume: {slug}"
+    app_source = (ROOT / "src" / "App.tsx").read_text(encoding="utf-8")
+    assert re.search(r"<main\\b(?=[^>]*\\bid=\\"main\\")[^>]*>", app_source), (
+        "The React application must provide the #main target used by each case-study skip link"
+    )
     print(f"PASS: {len(PROJECTS)} case-study HTML entries have metadata and skip links")
 
 
