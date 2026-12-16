@@ -28,7 +28,7 @@ for (const page of pages) {
 
 const readme = readFileSync(resolve(root, "README.md"), "utf8");
 assert.ok(readme.includes("EvalForge"), "README must retain the EvalForge project description");
-assert.ok(readme.includes("private repository"), "Private project status must be explicit");
+assert.ok(readme.includes("Private EvalForge code"), "Private project status must be explicit");
 assert.ok(!readme.includes("https://github.com/YT-PRO12/EvalForge"), "Private EvalForge source must not be linked");
 assert.ok(readme.includes("Yatharth_Goyal_Resume.pdf"), "Recruiter resume link must remain visible");
 console.log(`PASS: ${pages.length} public pages and ${checkedAssets} local asset links resolve`);
