@@ -15,6 +15,8 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: node scripts/check-public-project-catalogue.mjs
+      - run: node scripts/check-public-navigation.mjs
       - run: npm run build
       - run: npx tsc --noEmit
       - uses: actions/setup-python@v5
