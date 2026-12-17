@@ -20,7 +20,10 @@ assert.equal(new Set(ids).size, ids.length, "Project IDs must be unique");
 
 for (const project of data.projects) {
   assert.ok(project.id && project.title && project.subtitle, "Project identity fields must be present");
+  assert.match(project.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `${project.id}: ID must be a lowercase URL-safe slug`);
   assert.ok(Array.isArray(project.stack) && project.stack.length > 0, `${project.id}: stack is required`);
+  assert.ok(project.stack.every((item) => typeof item === "string" && item.trim()), `${project.id}: stack entries must be nonempty strings`);
+  assert.equal(new Set(project.stack).size, project.stack.length, `${project.id}: stack entries must be unique`);
   if (project.repo !== undefined) {
     const url = new URL(project.repo);
     assert.equal(url.protocol, "https:", `${project.id}: repository links must use HTTPS`);
