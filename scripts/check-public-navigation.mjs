@@ -18,6 +18,11 @@ for (const page of pages) {
   const html = readFileSync(resolve(root, page), "utf8");
   assert.match(html, /<html lang="en">/, `${page}: missing document language`);
   assert.match(html, /class="skip-link" href="#main"/, `${page}: missing skip navigation`);
+  assert.match(html, /<title>[^<]+<\/title>/, `${page}: missing document title`);
+  assert.match(html, /<meta\s+name="description"\s+content="[^"]+"/, `${page}: missing search description`);
+  for (const match of html.matchAll(/<img\b[^>]*>/g)) {
+    assert.match(match[0], /\balt="/, `${page}: every image must declare alternative text`);
+  }
   const localReferences = [...html.matchAll(/(?:src|href)="(\/(?:assets|resume)\/[^"]+)"/g)];
   for (const match of localReferences) {
     const asset = resolve(root, "public", match[1].slice(1));
